@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Formulario de contacto</title>
+    <style>
+        body { font-family: system-ui, Arial, sans-serif; background:#f7f7fb; margin:0; padding:20px; display:flex; justify-content:center; }
+        .card { background:#fff; padding:20px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.08); max-width:600px; width:100%; }
+        .row { display:flex; gap:12px; }
+        label { display:block; margin-bottom:6px; font-weight:600; font-size:0.95rem; }
+        input, select, textarea { width:100%; padding:10px 12px; border:1px solid #d8d8df; border-radius:6px; font-size:0.95rem; }
+        .group { margin-bottom:14px; }
+        .actions { display:flex; gap:10px; justify-content:flex-end; margin-top:8px; }
+        button { padding:10px 14px; border-radius:6px; border:0; cursor:pointer; font-weight:600; }
+        button[type="submit"]{ background:#2563eb; color:#fff; }
+        button[type="reset"]{ background:#e6e6ea; }
+        .small { font-size:0.85rem; color:#666; margin-top:6px; }
+    </style>
+</head>
+<body>
+    <main class="card" role="main">
+        <h1 style="margin-top:0">Formulario</h1>
+        <form id="contactForm" action="#" method="post" enctype="multipart/form-data" novalidate>
+            <div class="row">
+                <div class="group" style="flex:1">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" required minlength="2" placeholder="Tu nombre" />
+                </div>
+                <div class="group" style="width:140px">
+                    <label for="edad">Edad</label>
+                    <input id="edad" name="edad" type="number" min="0" max="120" placeholder="--" />
+                </div>
+            </div>
+
+            <div class="group">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" required placeholder="correo@ejemplo.com" />
+            </div>
+
+            <div class="group">
+                <label for="asunto">Asunto</label>
+                <input id="asunto" name="asunto" type="text" placeholder="Motivo del mensaje" />
+            </div>
+
+            <div class="group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe tu mensaje aquí..."></textarea>
+            </div>
+
+            <div class="row" style="align-items:center">
+                <div class="group" style="flex:1">
+                    <label for="genero">Género</label>
+                    <select id="genero" name="genero">
+                        <option value="">Preferir no decir</option>
+                        <option>Femenino</option>
+                        <option>Masculino</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                <div class="group" style="width:50%">
+                    <label for="archivo">Archivo (opcional)</label>
+                    <input id="archivo" name="archivo" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" />
+                </div>
+            </div>
+
+            <div class="group" style="display:flex; align-items:center; gap:10px">
+                <input id="terminos" name="terminos" type="checkbox" required />
+                <label for="terminos" style="margin:0">Acepto los términos y condiciones</label>
+            </div>
+
+            <div class="actions">
+                <button type="reset">Limpiar</button>
+                <button type="submit">Enviar</button>
+            </div>
+
+            <p class="small" id="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <script>
+        // Manejo mínimo: evita recarga y muestra los datos en consola
+        document.getElementById('contactForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const form = e.currentTarget;
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const data = new FormData(form);
+            const plain = Object.fromEntries([...data.entries()]);
+            // Mostrar en consola y feedback al usuario
+            console.log('Formulario enviado:', plain);
+            document.getElementById('status').textContent = 'Formulario enviado (simulado). Revisa la consola.';
+            form.reset();
+        });
+    </script>
+</body>
+</html>
